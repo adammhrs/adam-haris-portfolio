@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0e0e12;
+  --color-night: #0b0b0f;
+  --color-accent: #14c8b4;
+  --color-accent-deep: #3ddccb;
+  --color-accent-ink: #0a7d71;
+  --color-mist: #f4f3f1;
+  --color-muted: #6b6b73;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { @apply bg-white text-ink font-sans antialiased; overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+
+.label { @apply text-accent-ink font-semibold text-sm sm:text-base; }
+.on-dark .label { @apply text-accent; }
+.h2 { @apply text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.05] tracking-tight; }
+.wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+
+/* hero photo blend: each panel fades into the next */
+.blend { position: absolute; top: 0; bottom: 0; background-size: cover; background-repeat: no-repeat; }
+.blend-l { left: 0; width: 46%; mask-image: linear-gradient(90deg, #000 55%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); }
+.blend-c { left: 31%; width: 44%; mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+.blend-r { right: 0; width: 46%; mask-image: linear-gradient(270deg, #000 55%, transparent); -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent); }
+@media (max-width: 767px) {
+  .blend-l, .blend-r { display: none; }
+  .blend-c { left: 0; width: 100%; mask-image: none; -webkit-mask-image: none; }
+}
+
+.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery > * { scroll-snap-align: start; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* keeps the three hero photos looking like one shot while staying in full colour */
+.hero-photo { filter: saturate(0.9) contrast(1.05) brightness(0.92); }
+.life-item[hidden] { display: none; }
+.gallery.fade-end { mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent); }
+.gallery img { user-select: none; -webkit-user-drag: none; }
+
+/* curved photo wall */
+.ring-stage { perspective: 1100px; perspective-origin: 50% 50%; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ring-card { will-change: transform; backface-visibility: hidden; }
+
+/* footer signature: huge faint name across the full width */
+.footer-mark { font-size: clamp(2.6rem, 14.5vw, 16rem); color: transparent; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02)); -webkit-background-clip: text; background-clip: text; }
+
+/* shared button behaviour: lift on hover, press on click, arrows slide, clear keyboard focus */
+a.rounded-full:not(.nav-link), button.rounded-full:not(.lead-dot):not(.life-filter) {
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+a.rounded-full:not(.nav-link):hover, button.rounded-full:not(.lead-dot):hover { transform: translateY(-2px); }
+a.rounded-full:not(.nav-link):active, button.rounded-full:not(.lead-dot):active { transform: translateY(0) scale(.97); }
+a [data-icon="arrow"], a [data-icon="external"], button [data-icon="arrow"] { transition: transform .2s ease; }
+a:hover > [data-icon="arrow"], a:hover > span > [data-icon="arrow"], button:hover > [data-icon="arrow"] { transform: translateX(3px); }
+a:hover > [data-icon="arrow"].-rotate-90, a:hover > [data-icon="arrow"].rotate-180, button:hover > [data-icon="arrow"].rotate-180 { transform: none; }
+a:hover > [data-icon="external"] { transform: translate(2px, -2px); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+#toTop:hover { transform: translateY(-2px); }
+
+/* intro: the name is filled with a photo */
+.intro-name { font-size: clamp(3rem, 14vw, 13rem); color: transparent; background-size: cover; background-position: center 30%; -webkit-background-clip: text; background-clip: text; }
